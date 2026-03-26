@@ -1,0 +1,23 @@
+{
+  "name": "foodapp-microservices",
+  "version": "1.0.0",
+  "description": "Food ordering app with microservices architecture",
+  "scripts": {
+    "start": "start cmd /c \"node start-mongo.js\" && timeout /t 3 && start cmd /c \"node api-gateway/server.js\" && start cmd /c \"node user-service/server.js\" && start cmd /c \"node recipe-service/server.js\" && start cmd /c \"node order-service/server.js\" && start cmd /c \"node notification-service/server.js\" && start cmd /c \"cd frontend && npm run dev\"",
+    "start:services": "concurrently \"node start-mongo.js\" \"node api-gateway/server.js\" \"node user-service/server.js\" \"node recipe-service/server.js\" \"node order-service/server.js\" \"node notification-service/server.js\"",
+    "start:frontend": "cd frontend && npm run dev",
+    "service:mongo": "node start-mongo.js",
+    "service:api": "node api-gateway/server.js",
+    "service:user": "node user-service/server.js",
+    "service:recipe": "node recipe-service/server.js",
+    "service:order": "node order-service/server.js",
+    "service:notification": "node notification-service/server.js",
+    "frontend": "cd frontend && npm run dev",
+    "install-all": "npm install concurrently mongodb-memory-server && cd frontend && npm install",
+    "backend-all": "concurrently \"npm run service:mongo\" \"npm run service:api\" \"npm run service:user\" \"npm run service:recipe\" \"npm run service:order\" \"npm run service:notification\""
+  },
+  "dependencies": {
+    "concurrently": "^8.2.2",
+    "mongodb-memory-server": "^11.0.1"
+  }
+}
